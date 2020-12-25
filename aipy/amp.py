@@ -137,7 +137,8 @@ class Beam2DGaussian(phs.Beam):
         x,y,z = xyz
         x,y = np.arcsin(x)/self.xwidth, np.arcsin(y)/self.ywidth
         resp = np.sqrt(np.exp(-0.5*(x**2 + y**2)))
-        resp = np.resize(resp, (self.afreqs.size, resp.size))
+        # resp = np.resize(resp, (self.afreqs.size, resp.size))
+        resp = n.resize(resp, (self.afreqs.size, z.size))
         return resp
 
 class BeamPolynomial(phs.Beam):

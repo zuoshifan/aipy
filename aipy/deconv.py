@@ -19,7 +19,7 @@ import sys
 from . import _deconv
 
 # Find smallest representable # > 0 for setting clip level
-lo_clip_lev = np.finfo(np.float).tiny
+lo_clip_lev = np.finfo(np.float64).tiny
 
 def clean(im, ker, mdl=None, area=None, gain=.1, maxiter=10000, tol=1e-3,
         stop_if_div=True, verbose=False, pos_def=False):

@@ -138,7 +138,7 @@ class Beam2DGaussian(phs.Beam):
         x,y = np.arcsin(x)/self.xwidth, np.arcsin(y)/self.ywidth
         resp = np.sqrt(np.exp(-0.5*(x**2 + y**2)))
         # resp = np.resize(resp, (self.afreqs.size, resp.size))
-        resp = n.resize(resp, (self.afreqs.size, z.size))
+        resp = np.resize(resp, (self.afreqs.size, z.size))
         return resp
 
 class BeamPolynomial(phs.Beam):
@@ -266,7 +266,7 @@ class Antenna(phs.Antenna):
         #        'y':np.dot(self.rot_pol_y, top)}[pol]
         ### make bm_response the same for x and y
         top = {'x':np.dot(self.rot_pol_x, top),
-               'y':n.dot(self.rot_pol_x, top)}[pol]
+               'y':np.dot(self.rot_pol_x, top)}[pol]
         x,y,z = top
         return self.beam.response((x,y,z))
     def passband(self, conj=False):
